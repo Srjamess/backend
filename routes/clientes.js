@@ -2,14 +2,16 @@ const {Router} = require("express")
 
 const {
     getClientes,
-    //postClientes
+    postClientes,
+    putClientes
 } = require("../controllers/clientes")
 
 const router = Router()
 
 
 router.get('/', getClientes)
+router.post('/', postClientes)
+router.put('/:id', putClientes);
 
-//router.post('/', postClientes)
 
 module.exports = router

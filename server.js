@@ -1,15 +1,16 @@
-const e = require("express")
-const app = require("./app")
-const {mongoConnection} = require("./database/configuration")
-const dotenv = require("dotenv").config()
+const app = require("./app");
+const { mongoConnection } = require("./database/configuration");
+require("dotenv").config();
 
-const connect = mongoConnection()
-app.set('port', process.env.PORT || 3000) 
+mongoConnection();
 
-app.listen(app.get('port'),()=>{
-    console.log(`Server on port, ${app.get('port')}`);
-    console.log("environment",process.env.NODE_ENV);
-    console.log('Endpoint:', `localhost:${process.env.PORT}`)
-})
+const PORT = process.env.PORT || 3000;
+app.set("port", PORT);
+
+app.listen(PORT, () => {
+  console.log(`Server on port: ${PORT}`);
+  console.log("environment:", process.env.NODE_ENV);
+  console.log("Endpoint:", `http://localhost:${PORT}/clientes`);
+});
 
 
