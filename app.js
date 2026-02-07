@@ -15,9 +15,5 @@ const clientes = require ("./routes/clientes")
 
 app.use ("/api/clientes", clientes)
 
-
-
-
-
 module.exports = app
 
